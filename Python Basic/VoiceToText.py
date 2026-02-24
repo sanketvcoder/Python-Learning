@@ -1,0 +1,16 @@
+import pyttsx3
+engine = pyttsx3.init()
+voices = engine.getProperty('voices')
+for voice in voices:
+    print("ID:", voice.id)
+    print("Name:", voice.name)
+    print("Gender:", voice.gender)
+    print("Age:", voice.age)
+    print("Languages:", voice.languages)
+    print("------------------")
+engine.setProperty('voice', voices[2].id)
+engine.setProperty('rate', 150)
+engine.setProperty('volume', 40)
+# engine.say("Hello World")
+engine.say("नमस्ते संकेट, आप Python सीख रहे हैं।")
+engine.runAndWait()
